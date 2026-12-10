@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$, and $F_{i+2}=F_{i+1}+F_i$ for $i\\ge 0$. Two players alternate taking from a heap of $n$ nachos, starting at Fibonacci index $i=1$. At each move with nachos remaining, reset $i$ to $1$ if $F_i$ exceeds the remaining heap. The player whose turn it is takes $F_i$ nachos, then the index increases by one and the turn passes to the other player. Play stops when the heap is empty. Write $a(n)$ for the total taken by the first player.",
+      "id": "game-and-score",
+      "lean_fragment": "def FibonachosA382814.play (n i : ℕ) : ℕ × ℕ :=\n  if _hn : n = 0 then (0, 0) else\n    let j := if 0 < Nat.fib i ∧ Nat.fib i ≤ n then i else 1\n    let q := FibonachosA382814.play (n - Nat.fib j) (j + 1)\n    (Nat.fib j + q.2, q.1)\ntermination_by n\n decreasing_by\n  have hp : 0 < Nat.fib (if 0 < Nat.fib i ∧ Nat.fib i ≤ n then i else 1) := by\n    split\n    · exact (by assumption : 0 < Nat.fib i ∧ Nat.fib i ≤ n).1\n    · simp\n  exact Nat.sub_lt (Nat.pos_of_ne_zero _hn) hp\n\n/-- The first player starts at Fibonacci index one. -/\ndef FibonachosA382814.a (n : ℕ) : ℕ := (FibonachosA382814.play n 1).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every integer $n\\ge 1$, the players tie, so $2a(n)=n$, if and only if $n\\in\\{2,8,10,32\\}$.",
+      "id": "ties",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → (2 * FibonachosA382814.a n = n ↔ n ∈ ({2, 8, 10, 32} : Finset ℕ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every integer $n>32$, the first player takes more than half the heap, so $2a(n)>n$, if and only if there is an odd natural number $m$ such that\n   $$F_m-1\\le n\\le F_{m+1}-2.$$",
+      "id": "first-player-majority",
+      "lean_fragment": "(∀ n : ℕ, 32 < n → (n < 2 * FibonachosA382814.a n ↔\n    ∃ m : ℕ, Odd m ∧ Nat.fib m ≤ n + 1 ∧ n + 2 ≤ Nat.fib (m + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-620cf41bd79a35f26495dd4ca8d8f6b5e8e603ec",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition combines the full tie list for positive heaps with the odd-index Fibonacci interval criterion for first-player majority above 32.",
+      "credit": "Peter Kagey stated both score conjectures in OEIS A382814. Teblefer provided the game prompt cited there. TrureTuring provides the fixed formal proof of both conjectures.",
+      "motivation": "A forced two-player Fibonacci game produces a score sequence whose ties and majority outcomes suggest exact classifications.",
+      "statement": "Prove both conjectures for the Fibonachos score $a(n)$.\n\n1. For every integer $n\\ge 1$, the players tie, so $2a(n)=n$, if and only if $n\\in\\{2,8,10,32\\}$.\n2. For every integer $n>32$, the first player takes more than half the heap, so $2a(n)>n$, if and only if there is an odd natural number $m$ such that\n   $$F_m-1\\le n\\le F_{m+1}-2.$$",
+      "title": "Kagey’s OEIS A382814 conjectures on Fibonachos ties and first-player majority"
+    },
+    "zh": {
+      "contribution": "登记命题同时刻画所有正整数堆的平局情形，以及初始堆大于 32 时先手过半所对应的奇数下标斐波那契闭区间。",
+      "credit": "Peter Kagey 在 OEIS A382814 提出两条得分猜想。该条目引用了 Teblefer 的游戏提问，两条猜想的固定形式化证明来自 TrureTuring。",
+      "motivation": "按斐波那契数轮流取片并在余量不足时重置下标，由此得到先手得分数列。两个猜想分别刻画平局和先手过半。",
+      "statement": "证明关于 Fibonachos 得分 $a(n)$ 的两条猜想。\n\n1. 对每个整数 $n\\ge 1$，两人平局，即 $2a(n)=n$，当且仅当 $n\\in\\{2,8,10,32\\}$。\n2. 对每个整数 $n>32$，先手取走的片数过半，即 $2a(n)>n$，当且仅当存在奇数自然数 $m$，使得\n   $$F_m-1\\le n\\le F_{m+1}-2.$$",
+      "title": "Kagey 的 OEIS A382814 猜想（Fibonachos 平局与先手过半）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141133-ECAA-KageyA382814FibonachosScore",
+  "review_scope": {
+    "boundary_cases": "The score recursion stops at zero, and a step equal to the remaining heap is legal. The heap 32 belongs to the tie set, and 33 is the first heap in the majority range. Both interval endpoints are inclusive.",
+    "correspondence": {
+      "conclusion": "The target is the conjunction of the two biconditionals, expressing exact ties and strict first-player majority with twice the score and the two inclusive Fibonacci bounds.",
+      "correspondence": "The main text and both translations use exact numerical comparisons and preserve the end of a run at a closed boundary. In Lean the same comparisons are expressed with multiplication by two and additive bounds.",
+      "definitions": "The frozen score is the first component of the recursive score pair at index one. Its Fibonacci values, conditional reset, index advance, turn swap and empty-heap exit match the source.",
+      "hypotheses": "The tie clause ranges over positive heaps, and the majority clause uses the strict threshold of 32. The odd index is existential within the majority criterion.",
+      "reviewer": "site-review-TqJMxzADEU1PnLzIAKnvOtH0I9tTQP0ivE_hPjGjlJ8",
+      "scope": "The conjunction registers Kagey’s two score conjectures. Teblefer’s quoted questions ask for heaps with specified restart behavior and have their own source coordinates.",
+      "source_statement": "OEIS A382814 COMMENTS contains two Conjecture paragraphs. NAME, OFFSET, the A000045 link and MATHEMATICA specify the score, the positive heap domain and the game."
+    },
+    "dependencies": "The target relies on Mathlib natural Fibonacci numbers, natural arithmetic, parity and finite sets. The solution imports the fixed TrureTuring theorem for the same recursive game and full conjunction.",
+    "domains": "Lean uses natural initial heaps and Fibonacci indices. The tie quantifier has the guard 1 ≤ n, the majority quantifier has the guard 32 < n, and the existential m satisfies Odd m.",
+    "nonvacuity": "The source examples give a tie at two and unequal totals at one. The majority range begins at 33, which lies at the lower endpoint for the odd index 9 and is a heap with a strict first-player majority.",
+    "preparer": "site-publication-620cf41bd79a35f26495dd4ca8d8f6b5e8e603ec",
+    "reviewer": "site-review-TqJMxzADEU1PnLzIAKnvOtH0I9tTQP0ivE_hPjGjlJ8",
+    "source_sha256": "174bc453b346cfa6b4f51bd45679c3adfa0cbe59ca8d1fd8c5210fc3af912bbe",
+    "target_digest": "73b82679adf519b7cc8e05553b7262b778d177e1c53792877092c6ad4cf72ef2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "A382814, COMMENTS, the two paragraphs labeled “Conjecture”. OFFSET and MATHEMATICA give the positive indexing and the score rule.",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey posed both score conjectures in OEIS A382814. The TrureTuring theorem D5.S3.Arith.FibonacciAtomic.FibonachosScore.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves both assertions.",
+    "revision": "620cf41bd79a35f26495dd4ca8d8f6b5e8e603ec",
+    "sha256": "174bc453b346cfa6b4f51bd45679c3adfa0cbe59ca8d1fd8c5210fc3af912bbe"
+  },
+  "source_digest": "174bc453b346cfa6b4f51bd45679c3adfa0cbe59ca8d1fd8c5210fc3af912bbe",
+  "sources": {
+    "README.md": {
+      "sha256": "174bc453b346cfa6b4f51bd45679c3adfa0cbe59ca8d1fd8c5210fc3af912bbe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Zeckendorf\nimport Mathlib.Tactic\n\n/-- The scores of the current player and the other player. A Fibonacci index\nresets to one when its value exceeds the remaining heap. A move swaps turns. -/\ndef FibonachosA382814.play (n i : ℕ) : ℕ × ℕ :=\n  if _hn : n = 0 then (0, 0) else\n    let j := if 0 < Nat.fib i ∧ Nat.fib i ≤ n then i else 1\n    let q := FibonachosA382814.play (n - Nat.fib j) (j + 1)\n    (Nat.fib j + q.2, q.1)\ntermination_by n\n decreasing_by\n  have hp : 0 < Nat.fib (if 0 < Nat.fib i ∧ Nat.fib i ≤ n then i else 1) := by\n    split\n    · exact (by assumption : 0 < Nat.fib i ∧ Nat.fib i ≤ n).1\n    · simp\n  exact Nat.sub_lt (Nat.pos_of_ne_zero _hn) hp\n\n/-- The first player starts at Fibonacci index one. -/\ndef FibonachosA382814.a (n : ℕ) : ℕ := (FibonachosA382814.play n 1).1\n\n/-- The two conjectures in OEIS A382814. The additive inequalities encode\nthe inclusive Fibonacci bounds over natural numbers. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → (2 * FibonachosA382814.a n = n ↔ n ∈ ({2, 8, 10, 32} : Finset ℕ))) ∧\n  (∀ n : ℕ, 32 < n → (n < 2 * FibonachosA382814.a n ↔\n    ∃ m : ℕ, Odd m ∧ Nat.fib m ≤ n + 1 ∧ n + 2 ≤ Nat.fib (m + 1)))\n",
+    "state": "preparing",
+    "target_digest": "73b82679adf519b7cc8e05553b7262b778d177e1c53792877092c6ad4cf72ef2"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At an empty heap both future totals are zero, which is the exit of the OEIS loop. Equality between the step and the remaining heap is allowed and ends play. The index-zero branch is unreachable from an initial index of one.",
+      "clause": "game-and-score",
+      "conclusion": "Selecting the first component of play n 1 counts precisely the initial mover’s total. In the OEIS accumulator, p is initially true and toggles after each move, including the move after a reset.",
+      "definitions": "Nat.fib uses the A000045 seeds and recurrence. The recursive pair stores the totals of the player about to move and the other player. Taking Nat.fib j credits the mover, and exchanging the components of the continuation preserves alternating turns across resets.",
+      "dependencies": "The game definition uses Mathlib’s Nat.fib and strong decrease in the remaining heap. Its positive-fit test ensures the subtraction of a taken step stays within the natural heap.",
+      "hypotheses": "For a positive remaining heap, a positive Fibonacci step that fits is taken at the current index. An oversized step resets the index to one before taking a single nacho. Every continued game increases the chosen index by one.",
+      "nonvacuity": "Every move on a positive heap removes at least one nacho, including a reset. Starting with one or two nachos yields a first-player total of one in both the source examples and the specified game.",
+      "quantifiers": "The game begins at index one for every initial heap in either quantified score statement. The recursion accepts a natural remaining heap and index, and all indices reached from one are positive.",
+      "scope_and_credit": "OEIS A382814 NAME and OFFSET identify the score and its positive indexing. The COMMENTS quote Teblefer’s game description, and Kagey’s MATHEMATICA section gives the accumulator and turn convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty heap is outside the source domain. The heap of 32 is included in the tie set and remains within this assertion. Odd positive heaps cannot satisfy equality with twice an integer total.",
+      "clause": "ties",
+      "conclusion": "Multiplication by two converts the exact numerical comparison a(n) = n/2 to 2 * a n = n. The biconditional characterizes the tie heaps by membership in the finite set {2, 8, 10, 32}.",
+      "definitions": "All nachos are allocated to one of the two players. The first total is a(n) and the other is n−a(n), so equality of the totals is equivalent to twice a(n) equaling n.",
+      "dependencies": "The equality relies on conservation of the heap and exact comparison with one half. Lean uses multiplication and finite-set membership, so the result has the same meaning at odd heaps as at even heaps.",
+      "hypotheses": "The hypothesis is exactly positivity of the initial heap. The score uses the same start at Fibonacci index one, restart rule and turn order specified in the assumptions.",
+      "nonvacuity": "The source exhibits a(2) = 1, giving a listed tie, and a(1) = 1, giving a positive heap outside the set with unequal totals.",
+      "quantifiers": "Both the frozen manuscript and Lean quantify over every positive initial heap. Positive integers correspond exactly to natural n satisfying 1 ≤ n, as indicated by the first component of the OEIS OFFSET.",
+      "scope_and_credit": "This is the first Conjecture in Peter Kagey’s OEIS A382814 COMMENTS, archived HTML lines 224 and 226. The fixed TrureTuring result proves it in the left conjunct of its conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison excludes 32. For the first permitted block, m = 9, both 33 and 53 satisfy the closed bounds, and 54 is beyond its upper endpoint. The lower boundary allows the first run to empty the heap.",
+      "clause": "first-player-majority",
+      "conclusion": "Multiplication by two turns a(n) > n/2 into strict n < 2 * a n. Moving the endpoint constants to the n side turns the two closed inequalities into Nat.fib m ≤ n + 1 and n + 2 ≤ Nat.fib (m + 1), within the same existential.",
+      "definitions": "The multiplicand FibonachosA382814.a n is the initial mover’s score. Both endpoints use the A000045 Fibonacci sequence, with m indexing the lower endpoint and m+1 indexing the upper endpoint.",
+      "dependencies": "The additive bounds preserve inclusive endpoints without truncated natural subtraction. The comparison equivalence uses exact halving and the same total-score rule as the tie statement.",
+      "hypotheses": "The only extra restriction on the initial heap is that n is strictly greater than 32. Odd m and the two endpoint inequalities are the characterization on the right side of the biconditional.",
+      "nonvacuity": "The odd index 9 gives the interval from 33 to 53, and at n = 33 the first player takes 21 of the 33 nachos in seven moves. This exhibits a heap in the quantified range with a strict majority and a witness.",
+      "quantifiers": "Every initial heap is quantified subject to 32 < n, with an existential odd index m within the equivalence. A000045 uses nonnegative indices. Under the signed Fibonacci extension, negative odd m would give F(m+1) ≤ 0 and thus cannot satisfy the upper bound.",
+      "scope_and_credit": "This is the second Conjecture in Peter Kagey’s OEIS A382814 COMMENTS, archived HTML lines 228 and 230. The fixed TrureTuring result proves it in the right conjunct of its conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f60fcf48663fe400d0aeb2120530e6708f4fd48ad0b5a72c026980b75de24c08",
+  "repository": "lean4human/L4H-20261210-141133-ECAA-KageyA382814FibonachosScore",
+  "reviewer_operation": "site-review-TqJMxzADEU1PnLzIAKnvOtH0I9tTQP0ivE_hPjGjlJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README game paragraph and its two numbered statements cover the A382814 positive-heap score, reset and alternation rules, and both COMMENTS conjectures. The target defines that score and conjoins both biconditionals with the original heap restrictions, tie set and odd-index inclusive endpoints. The two restart questions in the introductory quotation address different quantities and are independently located in the evidence.",
+  "source_digest": "174bc453b346cfa6b4f51bd45679c3adfa0cbe59ca8d1fd8c5210fc3af912bbe",
+  "target_id": "proposition"
+}
