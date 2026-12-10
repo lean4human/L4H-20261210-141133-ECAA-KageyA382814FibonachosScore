@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141133-ECAA-KageyA382814FibonachosScore",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove both conjectures for the Fibonachos score $a(n)$.\n\n1. For every integer $n\\ge 1$, the players tie, so $2a(n)=n$, if and only if $n\\in\\{2,8,10,32\\}$.\n2. For every integer $n>32$, the first player takes more than half the heap, so $2a(n)>n$, if and only if there is an odd natural number $m$ such that\n   $$F_m-1\\le n\\le F_{m+1}-2.$$",
+          "title": "Kagey’s OEIS A382814 conjectures on Fibonachos ties and first-player majority",
+          "value": "The conjectures give an exact list of ties and classify the first player’s majority above 32 by the parity of the Fibonacci interval index."
+        },
+        "zh": {
+          "statement": "证明关于 Fibonachos 得分 $a(n)$ 的两条猜想。\n\n1. 对每个整数 $n\\ge 1$，两人平局，即 $2a(n)=n$，当且仅当 $n\\in\\{2,8,10,32\\}$。\n2. 对每个整数 $n>32$，先手取走的片数过半，即 $2a(n)>n$，当且仅当存在奇数自然数 $m$，使得\n   $$F_m-1\\le n\\le F_{m+1}-2.$$",
+          "title": "Kagey 的 OEIS A382814 猜想（Fibonachos 平局与先手过半）",
+          "value": "两条猜想给出所有平局的起始片数，并用斐波那契区间下标的奇偶性刻画起始片数大于 32 时先手过半的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey"
+        ],
+        "locator": "A382814, COMMENTS, the two paragraphs labeled “Conjecture”. OFFSET and MATHEMATICA give the positive indexing and the score rule.",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey posed both score conjectures in OEIS A382814. The TrureTuring theorem D5.S3.Arith.FibonacciAtomic.FibonachosScore.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves both assertions.",
+        "revision": "620cf41bd79a35f26495dd4ca8d8f6b5e8e603ec",
+        "sha256": "174bc453b346cfa6b4f51bd45679c3adfa0cbe59ca8d1fd8c5210fc3af912bbe"
+      },
+      "state": "preparing",
+      "target_digest": "73b82679adf519b7cc8e05553b7262b778d177e1c53792877092c6ad4cf72ef2"
+    }
+  }
 }
